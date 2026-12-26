@@ -1,50 +1,568 @@
-import React,{useState} from 'react';
-import {ArrowUpRight,ArrowDown,Menu,X,CheckCircle2,ShieldCheck,Plus,Minus} from 'lucide-react';
-import {services,projects,categories,company,whatsappLink} from '../data/catalog';
-import {Logo,Button,Field,Modal} from '../components/UI';
-import {ThemeToggle} from '../components/Theme';
-import ProjectPreview from '../components/ProjectPreview';
-import WhatsAppButton,{WhatsAppIcon} from '../components/WhatsAppButton';
-import ServicesRail from '../components/ServicesRail';
-import ProcessLine from '../components/ProcessLine';
-import HeroSeven from '../components/HeroSeven';
-import LogoParticles from '../components/LogoParticles';
-import RevealText from '../components/RevealText';
-import {SEVEN,SEVEN_X,SEVEN_W,SEVEN_H} from '../utils/brandSeven';
-import wenderPhoto from '../assets/equipe/wender-filho.webp';
-import edvaldoPhoto from '../assets/equipe/edvaldo-neto.webp';
-const nav=[['Soluções','servicos'],['Projetos','projetos'],['Processo','processo'],['Sobre nós','sobre']];
-const process=[
- {title:'Descobrir',sub:'Entendemos sua necessidade',text:'Conversamos para entender o seu negócio, o que atrapalha hoje e o que você espera do projeto. *É a hora de trazer ideias, dúvidas e exemplos.*'},
- {title:'Planejar',sub:'Definimos escopo e protótipo',text:'Organizamos o que vai ser feito e em que ordem. *Você vê um protótipo das telas* e pede ajustes antes de começarmos a construir.'},
- {title:'Construir',sub:'Desenvolvemos e testamos',text:'O protótipo vira um produto que funciona. *Você acompanha o andamento*, e testamos tudo no computador e no celular.'},
- {title:'Evoluir',sub:'Entregamos e acompanhamos',text:'Colocamos o projeto no ar e mostramos como usar. *Suporte e melhorias são combinados* de acordo com o que você precisar.'},
+import React, { useState } from "react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  Menu,
+  X,
+  CheckCircle2,
+  ShieldCheck,
+  Plus,
+  Minus,
+} from "lucide-react";
+import {
+  services,
+  projects,
+  categories,
+  company,
+  whatsappLink,
+} from "../data/catalog";
+import { Logo, Button, Field, Modal } from "../components/UI";
+import { ThemeToggle } from "../components/Theme";
+import ProjectPreview from "../components/ProjectPreview";
+import WhatsAppButton, { WhatsAppIcon } from "../components/WhatsAppButton";
+import ServicesRail from "../components/ServicesRail";
+import ProcessLine from "../components/ProcessLine";
+import HeroSeven from "../components/HeroSeven";
+import LogoParticles from "../components/LogoParticles";
+import RevealText from "../components/RevealText";
+import { SEVEN, SEVEN_X, SEVEN_W, SEVEN_H } from "../utils/brandSeven";
+import wenderPhoto from "../assets/equipe/wender-filho.webp";
+import edvaldoPhoto from "../assets/equipe/edvaldo-neto.webp";
+const nav = [
+  ["Soluções", "servicos"],
+  ["Projetos", "projetos"],
+  ["Processo", "processo"],
+  ["Sobre nós", "sobre"],
 ];
-const faq=[
- ['Quanto custa um projeto?','Depende do escopo e das integrações. Conte sua ideia e preparamos uma proposta.'],
- ['Vocês automatizam processos da minha empresa?','Sim. Começamos entendendo as tarefas repetitivas e as ferramentas que você já usa.'],
- ['Os projetos do portfólio são de clientes?','Não. São demonstrações com marcas e dados fictícios.'],
- ['Há manutenção após a entrega?','Sim. Suporte e melhorias são combinados conforme o projeto.'],
+const process = [
+  {
+    title: "Descobrir",
+    sub: "Entendemos sua necessidade",
+    text: "Conversamos para entender o seu negócio, o que atrapalha hoje e o que você espera do projeto. *É a hora de trazer ideias, dúvidas e exemplos.*",
+  },
+  {
+    title: "Planejar",
+    sub: "Definimos escopo e protótipo",
+    text: "Organizamos o que vai ser feito e em que ordem. *Você vê um protótipo das telas* e pede ajustes antes de começarmos a construir.",
+  },
+  {
+    title: "Construir",
+    sub: "Desenvolvemos e testamos",
+    text: "O protótipo vira um produto que funciona. *Você acompanha o andamento*, e testamos tudo no computador e no celular.",
+  },
+  {
+    title: "Evoluir",
+    sub: "Entregamos e acompanhamos",
+    text: "Colocamos o projeto no ar e mostramos como usar. *Suporte e melhorias são combinados* de acordo com o que você precisar.",
+  },
 ];
-function ProcessSection(){return <section className="section process-section" id="processo"><div className="container"><div className="section-head centered"><h2>Da ideia à <em>entrega.</em></h2><p>Toque em uma etapa para saber mais.</p></div><ProcessLine steps={process}/></div></section>}
-const brothers=[
- {first:'Wender',last:'Filho',role:'Cofundador da NEX7',photo:wenderPhoto,size:940,bio:'Graduando em *Sistemas de Informação* pela Universidade Federal Rural de Pernambuco (UFRPE), apaixonado por tecnologia, inovação e desenvolvimento de software. Possui conhecimentos em *desenvolvimento web, automação de processos e inteligência artificial*, com foco em soluções digitais que transformam desafios empresariais em oportunidades. Cofundador da NEX7, busca conectar *tecnologia e negócios* por meio de soluções modernas, eficientes e personalizadas.'},
- {first:'Edvaldo',last:'Neto',role:'Cofundador da NEX7',photo:edvaldoPhoto,size:908,bio:'Graduando em *Ciência da Computação* pela Faculdade Maurício de Nassau, em Recife, apaixonado por tecnologia, design e inovação. Atua também como *designer gráfico*, possuindo conhecimentos em desenvolvimento de interfaces, experiência do usuário (UX) e usabilidade de sites e aplicativos. Cofundador da NEX7, busca unir *criatividade, tecnologia e estratégia* para desenvolver soluções digitais modernas, intuitivas e funcionais, proporcionando experiências que conectam pessoas e negócios.'},
+const faq = [
+  [
+    "Quanto custa um projeto?",
+    "Depende do escopo e das integrações. Conte sua ideia e preparamos uma proposta.",
+  ],
+  [
+    "Vocês automatizam processos da minha empresa?",
+    "Sim. Começamos entendendo as tarefas repetitivas e as ferramentas que você já usa.",
+  ],
+  [
+    "Os projetos do portfólio são de clientes?",
+    "Não. São demonstrações com marcas e dados fictícios.",
+  ],
+  [
+    "Há manutenção após a entrega?",
+    "Sim. Suporte e melhorias são combinados conforme o projeto.",
+  ],
 ];
-function BrothersSection(){const [open,setOpen]=useState(null);return <section id="sobre" className="section about-section"><div className="container"><div className="brothers-head"><div><span className="section-label">Sobre a NEX7</span><h2>Dois irmãos.<br/><em>Uma mesma visão.</em></h2></div><p>Acreditamos que tecnologia deve simplificar vidas e ajudar negócios a crescer.</p></div><div className={'brothers'+(open===null?'':' has-open open-'+open)}>{brothers.map((b,i)=>{const active=open===i;return <React.Fragment key={b.first}><div className={'brother-card'+(active?' is-open':'')}><div className="brother-stage" aria-hidden="true"><svg viewBox={SEVEN_X+' 0 '+SEVEN_W+' '+SEVEN_H}>{SEVEN.map((p,k)=><polygon key={k} points={p.join(' ')}/>)}</svg></div><div className="brother-photo"><img src={b.photo} width={b.size} height={b.size} loading="lazy" alt={'Retrato de '+b.first+' '+b.last}/></div><h3><button type="button" aria-expanded={active} aria-controls={'irmao-'+i} onClick={()=>setOpen(active?null:i)}><span>{b.first} <strong>{b.last}</strong></span></button></h3><span className="brother-more" aria-hidden="true"><b>{active?'Fechar':'Conhecer'}</b><Plus size={17}/></span></div><div className={'brother-bio'+(active?' is-open':'')} id={'irmao-'+i}><div><div className="brother-bio-inner"><strong className="brother-role">{b.role}</strong><RevealText shown={active}>{b.bio}</RevealText></div></div></div></React.Fragment>})}</div><div className="values">{['Inovação prática','Personalização','Transparência','Parceria'].map(t=><div key={t}><CheckCircle2 size={19}/><strong>{t}</strong></div>)}</div></div></section>}
-export default function Home(){const [menu,setMenu]=useState(false),[filter,setFilter]=useState('todos'),[service,setService]=useState(''),[message,setMessage]=useState(null),[copied,setCopied]=useState(false),[openFaq,setOpenFaq]=useState(0);
- const handleService=t=>setService(t);
- const contactSubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget);setCopied(false);const texto='Olá, NEX7! Gostaria de conversar sobre um projeto.\n\nNome: '+data.get('name')+'\nE-mail: '+data.get('email')+'\nEmpresa: '+(data.get('company')||'Não informada')+'\nProjeto: '+service+'\n\n'+data.get('message');window.open(whatsappLink(texto),'_blank','noopener,noreferrer');setMessage(texto)};
- const copy=async()=>{try{await navigator.clipboard.writeText(message);setCopied(true)}catch{setCopied(false);alert('Selecione e copie o texto da solicitação.')}};
- return <div className="aura-home"><LogoParticles/><header className="site-header"><div className="site-nav"><Logo/><nav className={menu?'nav-links mobile-open':'nav-links'} aria-label="Menu principal">{nav.map(([name,id])=><a href={'#'+id} onClick={()=>setMenu(false)} key={id}>{name}</a>)}<a className="mobile-contact-link" href="#contato" onClick={()=>setMenu(false)}>Contato</a></nav><div className="nav-actions"><ThemeToggle/><Button href="#contato" className="nav-cta">Fale com a gente <ArrowUpRight size={16}/></Button><button className="icon-button mobile-toggle" aria-expanded={menu} aria-label={menu?'Fechar menu':'Abrir menu'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
- <main><section id="inicio" className="hero"><HeroSeven/><div className="container hero-copy"><h1>Seu próximo <span>salto digital</span> <em>começa aqui.</em></h1><p>Sites, sistemas e inteligência artificial sob medida.</p><div className="hero-actions"><Button href="#contato">Começar projeto <ArrowUpRight size={18}/></Button><Button variant="outline" href="#projetos">Ver projetos <ArrowDown size={17}/></Button></div></div></section>
- <section className="section services-section" id="servicos"><div className="container"><ServicesRail services={services} onPick={handleService}/></div></section>
- <section className="section projects-section" id="projetos"><div className="container"><div className="section-head split"><div><h2>Experimente <em>na prática.</em></h2></div></div><div className="filters" aria-label="Filtrar projetos">{categories.map(([id,label])=><button className={filter===id?'active':''} key={id} onClick={()=>setFilter(id)} aria-pressed={filter===id}>{label}</button>)}</div><div className={'project-grid'+(filter==='todos'?' completa':'')}>{projects.filter(p=>filter==='todos'||p.category===filter).map(p=><article key={p.id} className="project-card"><a className="project-preview-link" href={'#/demo/'+p.id} aria-label={'Abrir '+p.name}><ProjectPreview p={p}/></a><div className="project-info"><div className="project-category">{p.label}</div><h3>{p.name}</h3><a href={'#/demo/'+p.id} className="project-link">Testar demo <ArrowUpRight size={17}/></a></div></article>)}</div><p className="portfolio-note"><ShieldCheck size={17}/> Projetos conceituais com dados fictícios.</p></div></section>
- <ProcessSection/>
- <BrothersSection/>
- <section className="section faq-section" id="faq"><div className="container faq-grid"><div><h2>Dúvidas <em>frequentes.</em></h2></div><div className="faq-list">{faq.map(([q,a],i)=><article className={openFaq===i?'faq-item open':'faq-item'} key={q}><button type="button" aria-expanded={openFaq===i} aria-controls={'answer-'+i} onClick={()=>setOpenFaq(openFaq===i?-1:i)}><span>{q}</span>{openFaq===i?<Minus size={20}/>:<Plus size={20}/>}</button><div id={'answer-'+i} hidden={openFaq!==i}><p>{a}</p></div></article>)}</div></div></section>
- <section className="contact-section" id="contato"><div className="container contact-grid"><div><h2>Vamos tirar sua ideia<br/><em>do papel?</em></h2><p>Conte o que você precisa.</p><a className="contato-zap" href={whatsappLink('Olá, NEX7! Vim pelo site e quero conversar sobre um projeto.')} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={22}/>{company.whatsappVisivel}</a>{company.email&&<a href={'mailto:'+company.email}>{company.email}</a>}</div><form className="contact-form" onSubmit={contactSubmit}><div className="form-grid"><Field label="Seu nome *"><input name="name" required placeholder="Seu nome" maxLength={100}/></Field><Field label="E-mail *"><input type="email" name="email" placeholder="voce@email.com" required maxLength={150}/></Field><Field label="Empresa"><input name="company" placeholder="Nome da empresa" maxLength={100}/></Field><Field label="Tipo de projeto *"><select value={service} onChange={e=>setService(e.target.value)} required><option value="">Selecione</option>{[...services.map(s=>s.title),'Outro'].map(v=><option key={v}>{v}</option>)}</select></Field><Field label="Conte sobre seu projeto *" wide><textarea name="message" required placeholder="O que você gostaria de desenvolver?" rows={4} maxLength={2000}/></Field></div><Button type="submit" className="full">Enviar pelo WhatsApp <ArrowUpRight size={17}/></Button><small>O WhatsApp abre com a mensagem pronta. É só confirmar o envio.</small></form></div></section></main>
- <footer className="site-footer"><div className="container footer-grid"><div><Logo light/><p>Tecnologia sob medida.</p></div><div><strong>Explorar</strong><a href="#servicos">Soluções</a><a href="#projetos">Portfólio</a><a href="#processo">Processo</a></div><div><strong>Empresa</strong><a href="#sobre">Sobre nós</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a><button className="text-button" onClick={()=>setMessage('Este é um portfólio demonstrativo. O formulário de contato apenas monta uma mensagem, que só é enviada se você confirmar no WhatsApp; o site não guarda esses dados. As demonstrações não têm banco de dados remoto nem conexão real com IA ou WhatsApp. Algumas armazenam dados fictícios no navegador. Não informe dados reais ou sensíveis nas simulações.')}>Privacidade</button></div></div><div className="container footer-bottom">© {new Date().getFullYear()} NEX7. Todos os direitos reservados.<a href="#inicio">Voltar ao topo ↑</a></div></footer>
- <WhatsAppButton/>
- {message&&<Modal title={message.startsWith('Olá')?'Sua mensagem':'Privacidade e demonstrações'} onClose={()=>setMessage(null)}>{message.startsWith('Olá')&&<p className="message-aviso">Confirme o envio no WhatsApp. Se ele não abriu, use o botão abaixo.</p>}<textarea className="message-preview" readOnly value={message} rows={8}/>{message.startsWith('Olá')&&<div className="actions"><Button href={whatsappLink(message)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18}/> Abrir WhatsApp</Button><Button variant="outline" onClick={copy}>{copied?'Copiado!':'Copiar mensagem'}</Button>{company.email&&<Button variant="outline" href={'mailto:'+company.email+'?subject=Solicitação%20NEX7&body='+encodeURIComponent(message)}>Abrir e-mail</Button>}</div>}</Modal>}</div>
+function ProcessSection() {
+  return (
+    <section className="section process-section" id="processo">
+      <div className="container">
+        <div className="section-head centered">
+          <h2>
+            Da ideia à <em>entrega.</em>
+          </h2>
+          <p>Toque em uma etapa para saber mais.</p>
+        </div>
+        <ProcessLine steps={process} />
+      </div>
+    </section>
+  );
+}
+const brothers = [
+  {
+    first: "Wender",
+    last: "Filho",
+    role: "Cofundador da NEX7",
+    photo: wenderPhoto,
+    size: 940,
+    bio: "Graduando em *Sistemas de Informação* pela Universidade Federal Rural de Pernambuco (UFRPE), apaixonado por tecnologia, inovação e desenvolvimento de software. Possui conhecimentos em *desenvolvimento web, automação de processos e inteligência artificial*, com foco em soluções digitais que transformam desafios empresariais em oportunidades. Cofundador da NEX7, busca conectar *tecnologia e negócios* por meio de soluções modernas, eficientes e personalizadas.",
+  },
+  {
+    first: "Edvaldo",
+    last: "Neto",
+    role: "Cofundador da NEX7",
+    photo: edvaldoPhoto,
+    size: 908,
+    bio: "Graduando em *Ciência da Computação* pela Faculdade Maurício de Nassau, em Recife, apaixonado por tecnologia, design e inovação. Atua também como *designer gráfico*, possuindo conhecimentos em desenvolvimento de interfaces, experiência do usuário (UX) e usabilidade de sites e aplicativos. Cofundador da NEX7, busca unir *criatividade, tecnologia e estratégia* para desenvolver soluções digitais modernas, intuitivas e funcionais, proporcionando experiências que conectam pessoas e negócios.",
+  },
+];
+function BrothersSection() {
+  const [open, setOpen] = useState(null);
+  return (
+    <section id="sobre" className="section about-section">
+      <div className="container">
+        <div className="brothers-head">
+          <div>
+            <span className="section-label">Sobre a NEX7</span>
+            <h2>
+              Dois irmãos.
+              <br />
+              <em>Uma mesma visão.</em>
+            </h2>
+          </div>
+          <p>
+            Acreditamos que tecnologia deve simplificar vidas e ajudar negócios
+            a crescer.
+          </p>
+        </div>
+        <div
+          className={
+            "brothers" + (open === null ? "" : " has-open open-" + open)
+          }
+        >
+          {brothers.map((b, i) => {
+            const active = open === i;
+            return (
+              <React.Fragment key={b.first}>
+                <div className={"brother-card" + (active ? " is-open" : "")}>
+                  <div className="brother-stage" aria-hidden="true">
+                    <svg viewBox={SEVEN_X + " 0 " + SEVEN_W + " " + SEVEN_H}>
+                      {SEVEN.map((p, k) => (
+                        <polygon key={k} points={p.join(" ")} />
+                      ))}
+                    </svg>
+                  </div>
+                  <div className="brother-photo">
+                    <img
+                      src={b.photo}
+                      width={b.size}
+                      height={b.size}
+                      loading="lazy"
+                      alt={"Retrato de " + b.first + " " + b.last}
+                    />
+                  </div>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={active}
+                      aria-controls={"irmao-" + i}
+                      onClick={() => setOpen(active ? null : i)}
+                    >
+                      <span>
+                        {b.first} <strong>{b.last}</strong>
+                      </span>
+                    </button>
+                  </h3>
+                  <span className="brother-more" aria-hidden="true">
+                    <b>{active ? "Fechar" : "Conhecer"}</b>
+                    <Plus size={17} />
+                  </span>
+                </div>
+                <div
+                  className={"brother-bio" + (active ? " is-open" : "")}
+                  id={"irmao-" + i}
+                >
+                  <div>
+                    <div className="brother-bio-inner">
+                      <strong className="brother-role">{b.role}</strong>
+                      <RevealText shown={active}>{b.bio}</RevealText>
+                    </div>
+                  </div>
+                </div>
+              </React.Fragment>
+            );
+          })}
+        </div>
+        <div className="values">
+          {[
+            "Inovação prática",
+            "Personalização",
+            "Transparência",
+            "Parceria",
+          ].map((t) => (
+            <div key={t}>
+              <CheckCircle2 size={19} />
+              <strong>{t}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+export default function Home() {
+  const [menu, setMenu] = useState(false),
+    [filter, setFilter] = useState("todos"),
+    [service, setService] = useState(""),
+    [message, setMessage] = useState(null),
+    [copied, setCopied] = useState(false),
+    [openFaq, setOpenFaq] = useState(0);
+  const handleService = (t) => setService(t);
+  const contactSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    setCopied(false);
+    const texto =
+      "Olá, NEX7! Gostaria de conversar sobre um projeto.\n\nNome: " +
+      data.get("name") +
+      "\nE-mail: " +
+      data.get("email") +
+      "\nEmpresa: " +
+      (data.get("company") || "Não informada") +
+      "\nProjeto: " +
+      service +
+      "\n\n" +
+      data.get("message");
+    window.open(whatsappLink(texto), "_blank", "noopener,noreferrer");
+    setMessage(texto);
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      alert("Selecione e copie o texto da solicitação.");
+    }
+  };
+  return (
+    <div className="aura-home">
+      <LogoParticles />
+      <header className="site-header">
+        <div className="site-nav">
+          <Logo />
+          <nav
+            className={menu ? "nav-links mobile-open" : "nav-links"}
+            aria-label="Menu principal"
+          >
+            {nav.map(([name, id]) => (
+              <a href={"#" + id} onClick={() => setMenu(false)} key={id}>
+                {name}
+              </a>
+            ))}
+            <a
+              className="mobile-contact-link"
+              href="#contato"
+              onClick={() => setMenu(false)}
+            >
+              Contato
+            </a>
+          </nav>
+          <div className="nav-actions">
+            <ThemeToggle />
+            <Button href="#contato" className="nav-cta">
+              Fale com a gente <ArrowUpRight size={16} />
+            </Button>
+            <button
+              className="icon-button mobile-toggle"
+              aria-expanded={menu}
+              aria-label={menu ? "Fechar menu" : "Abrir menu"}
+              onClick={() => setMenu(!menu)}
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <section id="inicio" className="hero">
+          <HeroSeven />
+          <div className="container hero-copy">
+            <h1>
+              Seu próximo <span>salto digital</span> <em>começa aqui.</em>
+            </h1>
+            <p>Sites, sistemas e inteligência artificial sob medida.</p>
+            <div className="hero-actions">
+              <Button href="#contato">
+                Começar projeto <ArrowUpRight size={18} />
+              </Button>
+              <Button variant="outline" href="#projetos">
+                Ver projetos <ArrowDown size={17} />
+              </Button>
+            </div>
+          </div>
+        </section>
+        <section className="section services-section" id="servicos">
+          <div className="container">
+            <ServicesRail services={services} onPick={handleService} />
+          </div>
+        </section>
+        <section className="section projects-section" id="projetos">
+          <div className="container">
+            <div className="section-head split">
+              <div>
+                <h2>
+                  Experimente <em>na prática.</em>
+                </h2>
+              </div>
+            </div>
+            <div className="filters" aria-label="Filtrar projetos">
+              {categories.map(([id, label]) => (
+                <button
+                  className={filter === id ? "active" : ""}
+                  key={id}
+                  onClick={() => setFilter(id)}
+                  aria-pressed={filter === id}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div
+              className={
+                "project-grid" + (filter === "todos" ? " completa" : "")
+              }
+            >
+              {projects
+                .filter((p) => filter === "todos" || p.category === filter)
+                .map((p) => (
+                  <article key={p.id} className="project-card">
+                    <a
+                      className="project-preview-link"
+                      href={"#/demo/" + p.id}
+                      aria-label={"Abrir " + p.name}
+                    >
+                      <ProjectPreview p={p} />
+                    </a>
+                    <div className="project-info">
+                      <div className="project-category">{p.label}</div>
+                      <h3>{p.name}</h3>
+                      <a href={"#/demo/" + p.id} className="project-link">
+                        Testar demo <ArrowUpRight size={17} />
+                      </a>
+                    </div>
+                  </article>
+                ))}
+            </div>
+            <p className="portfolio-note">
+              <ShieldCheck size={17} /> Projetos conceituais com dados
+              fictícios.
+            </p>
+          </div>
+        </section>
+        <ProcessSection />
+        <BrothersSection />
+        <section className="section faq-section" id="faq">
+          <div className="container faq-grid">
+            <div>
+              <h2>
+                Dúvidas <em>frequentes.</em>
+              </h2>
+            </div>
+            <div className="faq-list">
+              {faq.map(([q, a], i) => (
+                <article
+                  className={openFaq === i ? "faq-item open" : "faq-item"}
+                  key={q}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={openFaq === i}
+                    aria-controls={"answer-" + i}
+                    onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
+                  >
+                    <span>{q}</span>
+                    {openFaq === i ? <Minus size={20} /> : <Plus size={20} />}
+                  </button>
+                  <div id={"answer-" + i} hidden={openFaq !== i}>
+                    <p>{a}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="contact-section" id="contato">
+          <div className="container contact-grid">
+            <div>
+              <h2>
+                Vamos tirar sua ideia
+                <br />
+                <em>do papel?</em>
+              </h2>
+              <p>Conte o que você precisa.</p>
+              <a
+                className="contato-zap"
+                href={whatsappLink(
+                  "Olá, NEX7! Vim pelo site e quero conversar sobre um projeto.",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={22} />
+                {company.whatsappVisivel}
+              </a>
+              <br />
+              <a
+                className="contato-zap"
+                href={whatsappLink(
+                  "Olá, NEX7! Vim pelo site e quero conversar sobre um projeto.",
+                  company.whatsapp2,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={22} />
+                {company.whatsapp2Visivel}
+              </a>
+              {company.email && (
+                <a href={"mailto:" + company.email}>{company.email}</a>
+              )}
+            </div>
+            <form className="contact-form" onSubmit={contactSubmit}>
+              <div className="form-grid">
+                <Field label="Seu nome *">
+                  <input
+                    name="name"
+                    required
+                    placeholder="Seu nome"
+                    maxLength={100}
+                  />
+                </Field>
+                <Field label="E-mail *">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="voce@email.com"
+                    required
+                    maxLength={150}
+                  />
+                </Field>
+                <Field label="Empresa">
+                  <input
+                    name="company"
+                    placeholder="Nome da empresa"
+                    maxLength={100}
+                  />
+                </Field>
+                <Field label="Tipo de projeto *">
+                  <select
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    required
+                  >
+                    <option value="">Selecione</option>
+                    {[...services.map((s) => s.title), "Outro"].map((v) => (
+                      <option key={v}>{v}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Field label="Conte sobre seu projeto *" wide>
+                  <textarea
+                    name="message"
+                    required
+                    placeholder="O que você gostaria de desenvolver?"
+                    rows={4}
+                    maxLength={2000}
+                  />
+                </Field>
+              </div>
+              <Button type="submit" className="full">
+                Enviar pelo WhatsApp <ArrowUpRight size={17} />
+              </Button>
+              <small>
+                O WhatsApp abre com a mensagem pronta. É só confirmar o envio.
+              </small>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div>
+            <Logo light />
+            <p>Tecnologia sob medida.</p>
+          </div>
+          <div>
+            <strong>Explorar</strong>
+            <a href="#servicos">Soluções</a>
+            <a href="#projetos">Portfólio</a>
+            <a href="#processo">Processo</a>
+          </div>
+          <div>
+            <strong>Empresa</strong>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#faq">Dúvidas</a>
+            <a href="#contato">Contato</a>
+            <button
+              className="text-button"
+              onClick={() =>
+                setMessage(
+                  "Este é um portfólio demonstrativo. O formulário de contato apenas monta uma mensagem, que só é enviada se você confirmar no WhatsApp; o site não guarda esses dados. As demonstrações não têm banco de dados remoto nem conexão real com IA ou WhatsApp. Algumas armazenam dados fictícios no navegador. Não informe dados reais ou sensíveis nas simulações.",
+                )
+              }
+            >
+              Privacidade
+            </button>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          © {new Date().getFullYear()} NEX7. Todos os direitos reservados.
+          <a href="#inicio">Voltar ao topo ↑</a>
+        </div>
+      </footer>
+      <WhatsAppButton />
+      {message && (
+        <Modal
+          title={
+            message.startsWith("Olá")
+              ? "Sua mensagem"
+              : "Privacidade e demonstrações"
+          }
+          onClose={() => setMessage(null)}
+        >
+          {message.startsWith("Olá") && (
+            <p className="message-aviso">
+              Confirme o envio no WhatsApp. Se ele não abriu, use o botão
+              abaixo.
+            </p>
+          )}
+          <textarea
+            className="message-preview"
+            readOnly
+            value={message}
+            rows={8}
+          />
+          {message.startsWith("Olá") && (
+            <div className="actions">
+              <Button
+                href={whatsappLink(message)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={18} /> Abrir WhatsApp
+              </Button>
+              <Button variant="outline" onClick={copy}>
+                {copied ? "Copiado!" : "Copiar mensagem"}
+              </Button>
+              {company.email && (
+                <Button
+                  variant="outline"
+                  href={
+                    "mailto:" +
+                    company.email +
+                    "?subject=Solicitação%20NEX7&body=" +
+                    encodeURIComponent(message)
+                  }
+                >
+                  Abrir e-mail
+                </Button>
+              )}
+            </div>
+          )}
+        </Modal>
+      )}
+    </div>
+  );
 }
