@@ -1,0 +1,37 @@
+Fotos do Unsplash, licença gratuita para uso comercial (https://unsplash.com/license).
+Pessoas, nomes e empresas das demonstrações são fictícios. Cada foto pode ser encontrada pelo código original:
+
+- alvora-reuniao: photo-1758691737568-a1572060ce5a
+- alvora-apresentacao: photo-1681949287382-052ea3954a51
+- alvora-estrategia: photo-1630487656049-6db93a53a7e9
+- alvora-comercial: photo-1556761175-b413da4baf72
+- alvora-operacao: photo-1560264418-c4445382edbc
+- lume-salao: photo-1792735207211-a96ca7e6ea77
+- lume-ambiente: photo-1792735207154-5af8a6e4d1a9
+- lume-corte: photo-1593702275687-f8b402bf1fb5
+- lume-barba: photo-1599011176306-4a96f1516d4d
+- lume-completo: photo-1605497787865-e6d4762b386f
+- lume-acabamento: photo-1599351431408-433ef72fe40b
+- impulso-equipe: photo-1758876203342-fc14c0bba67c
+- impulso-foco: photo-1758873271835-0ab4b611e659
+- impulso-sala: photo-1770943558988-2c605d6bd5a7
+- vertice-casa-jardim: photo-1580587771525-78b9dba3b914
+- vertice-casa-patio: photo-1721815693498-cc28507c0ba2
+- vertice-apto-claro: photo-1583847268964-b28dc8f51f92
+- vertice-casa-vista: photo-1748063578185-3d68121b11ff
+- vertice-apto-varanda: photo-1665249934445-1de680641f50
+- vertice-sobrado: photo-1627141234469-24711efb373c
+- oriz-vaso: photo-1643569556871-91ec60671ed7
+- oriz-copo: photo-1666445844615-0a3930270f13
+- oriz-luminaria: photo-1753932847231-7949af383b98
+- oriz-cadeira: photo-1699588772787-1eed3b726e0a
+- oriz-vela: photo-1603905179139-db12ab535ca9
+- oriz-almofada: photo-1696774276390-6ce82111140f
+- vale-janela: photo-1761591672163-abaa765eb459
+- vale-salao: photo-1621293954908-907159247fc8
+- amora-balcao: photo-1711672284661-bd70e38f31b2
+- amora-chocolate: photo-1588195538326-c5b1e9f80a1b
+- amora-cheesecake: photo-1622621746668-59fb299bc4d7
+- amora-morango: photo-1611293388250-580b08c4a145
+- rota-estrada: photo-1766785368863-f2188a8c8b32
+- rota-galpao: photo-1553413077-190dd305871c

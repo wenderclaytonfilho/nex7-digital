@@ -1,0 +1,147 @@
+/* Identidade NEX7: letra larga, azul sólido e o corte inclinado do "7".
+   --cut segue a ponta da barra do "7" na logo (799 x 743). */
+.aura-home{--brand:#0040fc;--wide:"Archivo Variable",Inter,system-ui,sans-serif;--cut:14px;--step:54px;--step-y:calc(var(--step)*.93)}
+:root[data-theme=dark] .aura-home{--brand:#3d74ff}
+
+/* Letra */
+.aura-home h1,.aura-home h2,.aura-home h3{font-family:var(--wide);font-stretch:125%}
+.aura-home .hero h1,.aura-home h2{font-weight:780;letter-spacing:-.035em;line-height:1.04}
+.aura-home h2{font-size:clamp(28px,3.7vw,50px)}
+.aura-home .contact-grid h2{font-size:clamp(27px,3.1vw,42px)}
+.aura-home h3{font-weight:680;letter-spacing:-.02em}
+.aura-home h1 em,.aura-home h2 em,:root[data-theme=dark] .aura-home h1 em,:root[data-theme=dark] .aura-home h2 em,.aura-home .contact-grid>div h2 em{background:none;color:var(--brand);-webkit-text-fill-color:currentColor}
+.aura-home .contact-grid>div h2 em{color:#5a8aff}
+
+/* Corte */
+.aura-home .btn,.aura-home .filters button{border-radius:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
+.aura-home .btn:focus-visible,.aura-home .filters button:focus-visible,.aura-home .service-card:focus-visible,.aura-home .project-card a:focus-visible{outline-offset:-4px;outline-color:#fff}
+.aura-home .btn-primary,.aura-home .hero-actions .btn-primary{background:#0040fc;box-shadow:none}
+.aura-home .hero-actions .btn{border-radius:0;padding:17px 26px}
+.aura-home .btn-outline{border-color:transparent;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.aura-home .btn-outline:hover{border-color:transparent;background:color-mix(in srgb,var(--text) 17%,transparent)}
+.aura-home .nav-cta{--cut:10px;padding:11px 17px}
+.aura-home .filters button,.aura-home .filters button:hover,.aura-home .filters button.active{--cut:8px;border-color:transparent;padding:9px 16px}
+.aura-home .filters button.active{background:#0040fc;color:#fff}
+
+.aura-home .service-card,.aura-home .project-card,.about-art,.aura-home .contact-form{--cut:34px;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
+.aura-home .about-art{--cut:72px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
+.aura-home .service-card:hover,.aura-home .project-card:hover{background:color-mix(in srgb,var(--brand) 13%,var(--card))}
+.aura-home .service-visual{border-bottom:0}
+.aura-home .service-visual,.aura-home .project-preview{--cut:34px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
+:root:not([data-theme=dark]) .aura-home .service-card{background:#eaf0fc}
+.aura-home .faq-item{border-radius:0}
+
+/* Passagem entre seções: a borda sobe no mesmo ângulo da logo */
+.aura-home .projects-section,.aura-home .about-section,.aura-home .contact-section{border:0;margin-top:calc(var(--step-y)*-1);clip-path:polygon(0 var(--step-y),58% var(--step-y),calc(58% + var(--step)) 0,100% 0,100% 100%,0 100%)}
+.aura-home .projects-section,.aura-home .about-section{padding-top:calc(94px + var(--step-y));background:color-mix(in srgb,var(--soft) 78%,transparent)}
+.aura-home .contact-section{padding-top:calc(84px + var(--step-y))}
+.aura-home .services-section,.aura-home .process-section,.aura-home .faq-section{padding-bottom:calc(94px + var(--step-y))}
+
+/* Abertura */
+.aura-home .hero{display:grid;align-items:center;text-align:left;min-height:min(100svh,920px);padding:130px 0 70px;overflow:visible}
+.aura-home .hero h1{font-size:clamp(40px,4.9vw,74px);max-width:none;margin:0 0 24px}
+.aura-home .hero h1 em,.aura-home .hero h1 span{display:block}
+.aura-home .hero-copy>p{margin:0;max-width:430px}
+.aura-home .hero-actions{justify-content:flex-start}
+.hero-seven{position:absolute;z-index:-1;inset:0 0 0 42%;pointer-events:none}
+.hero-seven canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.hero-seven.is-ready canvas{opacity:1}
+.hero-seven svg{position:absolute;inset:0;margin:auto;width:80%;height:100%;fill:var(--brand);opacity:.16;transition:opacity .9s}
+.hero-seven.is-ready svg{opacity:0}.hero-seven.is-loading svg{opacity:.55}.hero-seven.is-loading g:first-child{opacity:.28}
+.hero-seven.is-flat svg{opacity:1}
+
+@media(max-width:760px){
+ .aura-home{--step:34px}
+ .aura-home .hero{align-items:start;min-height:0;padding:0 0 64px}
+ .hero-seven{position:relative;inset:auto;height:min(78vw,400px);margin-top:76px}
+ .aura-home .hero h1{font-size:clamp(34px,9.6vw,60px);margin-bottom:16px}
+ .aura-home .projects-section,.aura-home .about-section{padding-top:calc(62px + var(--step-y))}
+ .aura-home .contact-section{padding-top:calc(60px + var(--step-y))!important}
+ .aura-home .services-section,.aura-home .process-section,.aura-home .faq-section{padding-bottom:calc(62px + var(--step-y))}
+ .aura-home .service-card,.aura-home .project-card,.aura-home .contact-form{--cut:24px}
+}
+@media(max-width:500px){.aura-home .hero-actions{margin-inline:0;max-width:none;justify-content:stretch}}
+
+
+/* Contraste de peso: a frase entra fina e a palavra principal fecha bem grossa */
+.aura-home .hero h1,.aura-home h2{font-weight:260;letter-spacing:-.04em}
+.aura-home .hero h1 em,.aura-home h2 em{font-weight:880;letter-spacing:-.035em}
+.aura-home h3{font-weight:760}
+.aura-home .hero-copy>p,.aura-home .about-content>p,.aura-home .contact-grid>div>p{font-family:var(--wide);font-stretch:106%;font-weight:330}
+.aura-home .service-body p{font-family:var(--wide);font-stretch:104%;font-weight:360}
+
+.aura-home .hero-copy>p{max-width:520px}
+
+/* Dois irmãos: ao clicar numa foto ela desliza, a outra vira uma faixa e o texto abre no espaço */
+.brothers-head{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end;margin-bottom:26px}
+.aura-home .brothers-head h2{font-size:clamp(27px,3.5vw,50px)}
+.brothers-head p{font-family:var(--wide);font-stretch:106%;font-weight:330;font-size:17px;line-height:1.6;max-width:430px;justify-self:end}
+.about-section .container{container-type:inline-size}
+.brothers{--cut:64px;--rise:84px;--slide:.85s cubic-bezier(.65,0,.15,1);display:grid;grid-template-columns:calc(50% - 10px) 0% calc(50% + 10px) 0%;transition:grid-template-columns var(--slide)}
+.brothers.open-0{grid-template-columns:44% 42% 14% 0%}
+.brothers.open-1{grid-template-columns:14% 0% 44% 42%}
+.brother-card{position:relative;height:clamp(540px,46vw,610px);overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%);transition:margin var(--slide)}
+.brother-card~.brother-card{margin-left:20px}
+.brothers.open-0 .brother-card~.brother-card{margin-left:0}
+.brother-stage{position:absolute;inset:var(--rise) 0 0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 50% 38%,#3f7bff,#0040fc 58%,#0030c4);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut)*.93))}
+.brother-stage svg{position:absolute;top:7%;left:50%;width:640px;margin-left:-330px;fill:#fff;opacity:.13;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.brother-photo{position:absolute;inset:0;overflow:hidden}
+.brother-photo img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .6s}
+.brother-photo:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#04091acc 75%)}
+.brother-card:hover img{transform:translateX(-50%) scale(1.025)}
+.brother-card:hover svg{transform:translateX(3%)}
+.aura-home .brothers h3{position:static;margin:0;font-size:clamp(24px,2.9vw,40px);font-weight:260;letter-spacing:-.035em;line-height:1}
+.brothers h3 button{position:absolute;inset:0;z-index:1;width:100%;padding:0;color:#fff;font:inherit;font-stretch:inherit;letter-spacing:inherit;text-align:left}
+.brothers h3 button:focus-visible{outline:3px solid #fff;outline-offset:-10px}
+.brothers h3 span{position:absolute;left:30px;bottom:28px;white-space:nowrap;transition:opacity .35s .35s}
+.brothers h3 strong{display:block;font-weight:880}
+.brother-more{position:absolute;right:26px;bottom:74px;display:flex;align-items:center;gap:8px;padding:11px 16px;background:#fff;color:#0040fc;font-family:var(--wide);font-stretch:112%;font-size:13px;line-height:1;clip-path:polygon(10px 0,100% 0,100% calc(100% - 9px),calc(100% - 10px) 100%,0 100%,0 9px);transition:background .25s,color .25s}
+.brother-more b{font-weight:750}
+.brother-more svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.brother-card:hover .brother-more{background:#0040fc;color:#fff}
+.brother-card.is-open .brother-more svg{transform:rotate(135deg)}
+/* A foto que não foi escolhida */
+.has-open .brother-card:not(.is-open) img{filter:saturate(.35) brightness(.72)}
+.has-open .brother-card:not(.is-open):hover img{filter:none}
+.has-open .brother-card:not(.is-open) h3 span{opacity:0;transition-delay:0s}
+.has-open .brother-card:not(.is-open) .brother-more{right:50%;transform:translateX(50%);padding:13px}
+.has-open .brother-card:not(.is-open) .brother-more b{display:none}
+/* Texto */
+.brother-bio{min-width:0;overflow:hidden;visibility:hidden;display:grid;align-items:center;padding-top:var(--rise);transition:visibility 0s .5s}
+.brother-bio.is-open{visibility:visible;transition-delay:0s}
+.brother-bio-inner{width:42cqw;padding:0 40px}
+.brother-role{display:flex;align-items:center;gap:12px;color:var(--brand);font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:16px;letter-spacing:-.01em;opacity:0;transform:translateX(-24px);transition:opacity .25s,transform .25s}
+.brother-role:before{content:"";width:30px;height:11px;background:currentColor;clip-path:polygon(38% 0,100% 0,62% 100%,0 100%)}
+.is-open .brother-role{opacity:1;transform:none;transition:opacity .6s .45s,transform .6s .45s cubic-bezier(.2,.7,.2,1)}
+.reveal-text{margin-top:16px;font-family:var(--wide);font-stretch:104%;font-weight:330;font-size:16.5px;line-height:1.7;color:var(--muted)}
+.reveal-text span{display:inline-block;opacity:0;transform:translateY(9px);filter:blur(5px);transition:opacity .2s,transform .2s,filter .2s}
+.reveal-text.is-shown span{opacity:1;transform:none;filter:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),filter .5s;transition-delay:calc(.55s + var(--i)*18ms)}
+.reveal-text .is-strong{color:var(--text);font-weight:680}
+.aura-home .about-section .values{grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+/* Celular e tablet: as fotos dividem a largura e o texto abre embaixo */
+@media(max-width:980px){
+ .brothers{--cut:44px;--rise:56px;grid-template-columns:calc(50% - 5px) calc(50% + 5px)}
+ .brothers.open-0{grid-template-columns:76% 24%}
+ .brothers.open-1{grid-template-columns:calc(24% - 10px) calc(76% + 10px)}
+ .brother-card{grid-row:1;height:clamp(390px,62vw,500px)}
+ .brother-card~.brother-card,.brothers.open-0 .brother-card~.brother-card{margin-left:10px}
+ .brother-bio{grid-column:1/-1;padding:0;grid-template-rows:0fr;transition:grid-template-rows var(--slide),visibility 0s .85s}
+ .brother-bio.is-open{grid-template-rows:1fr}
+ .brother-bio>div{min-height:0;overflow:hidden}
+ .brother-bio-inner{width:auto;padding:24px 4px 4px}
+ .brother-more{right:18px;bottom:56px}
+}
+@media(max-width:760px){
+ .brothers-head{grid-template-columns:1fr;gap:16px;margin-bottom:12px}
+ .brothers-head p{justify-self:start;font-size:16px}
+ .brothers{--cut:32px}
+ .aura-home .brothers h3{font-size:24px}
+ .brothers h3 span{left:16px;bottom:18px}
+ .brother-more{right:12px;bottom:80px;padding:10px}
+ .brother-stage svg{width:340px;margin-left:-176px}
+ .brother-more b{display:none}
+ .has-open .brother-card:not(.is-open) .brother-more{padding:10px}
+ .reveal-text{font-size:15.5px;line-height:1.65}
+ .aura-home .about-section .values{grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){.reveal-text.is-shown span{transition-delay:0s}}
